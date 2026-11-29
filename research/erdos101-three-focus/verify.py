@@ -14,7 +14,13 @@ parser.add_argument("formal_conjectures", type=Path)
 parser.add_argument("repaired_reduction", type=Path)
 parser.add_argument("unchanged_h1", type=Path)
 parser.add_argument("two_focus_h1", type=Path)
+parser.add_argument("--growth-inputs", nargs=2, type=Path, metavar=("SPHERES", "RAINBOW"),
+                    help="also replay the growing-degree theorem from its two pinned inputs")
+parser.add_argument("--rate-input", type=Path, metavar="PR1641",
+                    help="replay the near-linear rate, including the theorem for every large size")
 args = parser.parse_args()
+if args.rate_input and not args.growth_inputs:
+    parser.error("--rate-input also requires --growth-inputs")
 research = Path(__file__).resolve().parent
 reductions = research.parents[1] / "reductions"
 fc = args.formal_conjectures.resolve()
@@ -40,6 +46,8 @@ if run("git", "rev-parse", "HEAD", cwd=fc) != pin:
 lean = shutil.which("lean")
 if lean is None or "version 4.33.1" not in run(lean, "--version", cwd=fc):
     raise ValueError("Set PATH to Lean 4.33.1 and its matching lake")
+if args.rate_input:
+    subprocess.run(["lake", "build", "FormalConjectures.ErdosProblems.«588»"], cwd=fc, check=True)
 project_paths = [
     str((fc / item).resolve()) for item in
     run("lake", "env", "printenv", "LEAN_PATH", cwd=fc).split(os.pathsep) if item
@@ -82,6 +90,18 @@ with tempfile.TemporaryDirectory() as directory:
         compile_file(dest, module(last), source)
         if label == "original":
             names = ("ThreeFocusRefutation", "GeneralFocus", "AbsoluteDegree")
+            if args.growth_inputs:
+                spheres, rainbow = args.growth_inputs
+                compile_file(dest, "Inputs/Spheres",
+                             checked_file(spheres, "8708b18205fe589bc8244db613909e5a8e253eed"))
+                compile_file(dest, "Inputs/Rainbow",
+                             checked_file(rainbow, "bc91dff65d0662de4f0326a70441fb99dcd407bf"))
+                names += ("GrowingThreeFocus",)
+                if args.rate_input:
+                    official = checked_file(args.rate_input,
+                                            "c0307a3653d3b898b4880208e70b49fac0ee9ccc")
+                    compile_file(dest, "Official1641", official)
+                    names += ("NearLinearDegree", "PrescribedSize")
         else:
             compile_file(dest, "Unchanged51305", h1)
             for number, submitted in ((42326, rainbow_h1), (47262, two_focus_h1)):
