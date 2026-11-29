@@ -4,6 +4,18 @@ A blocking set meets every line of a finite projective plane. Erdős asked wheth
 
 **In the projective plane over the field of 13 elements, a blocking set with cap four can have only the identity as a projective symmetry.** The minimum cap among blocking sets with a nonidentity projective symmetry is exactly five. Five is attained separately in each of the three conjugacy classes of order-three subgroups. The unrestricted minimum in this plane remains four or five. [Erdős problem 1159](https://www.erdosproblems.com/1159)
 
+**At every prescribed cardinality $k=21,22,23,24$, the minimum cap among all blocking sets of that size in $\mathrm{PG}(2,13)$ is exactly five.** A cap-four blocker in this plane would have **25 to 34 points** and trivial projective stabilizer. The lower bounds at 23 and 24 use exhaustive finite-field computations. The bounds in an abstract plane of order 13 remain 23 to 34. [23-point exclusion](size23/README.md) · [24-point exclusion](size24/README.md) · [Abstract-plane size theorem](BlockingFourOrder13.lean#L590)
+
+## The minimum cap at sizes 21 through 24
+
+At size 21 the exact result already follows from Blokhuis’s prime-plane bound and the classification of Blokhuis, Brouwer and Wilbrink. A set containing a whole line has cap 14, a minimum Rédei blocker has an eight-secant, and the unique minimum non-Rédei blocker has cap five. At size 22 the cap-four exclusion follows from the abstract-plane incidence theorem. At size 23, a putative cap-four blocker has a selected point on at least six tangents. At size 24 it has one on at least five tangents. At these points the remaining selected points occupy only eight or nine lines. In coordinates with a tangent at infinity, the polynomial for the remaining affine points must vanish on the full field grid. Its highest homogeneous components reduce the size-23 search to three projective pencils and the size-24 search to ten. Direct line counts then exclude every candidate. [23-point computation](size23/README.md) · [24-point computation](size24/README.md)
+
+The known 21-point example has twelve five-secants. A five-secant contains nine exterior points, so their union forbids at most $9\cdot12$ of the 162 exterior points. Adding an exterior point off that union preserves cap five. If the set has size 21 or 22, at most two lines through such a point currently have four selected points. Indeed, the 14 lines through it each start with at least one, and each four-secant accounts for three further points. Thus the numbers of five-secants at sizes 21, 22, and 23 are at most 12, 14, and 16 along this construction. These forbid at most 108, 126, and 144 exterior points out of 162, 161, and 160 respectively. This extends the old example to every size through 24. An independent 24-point example was published by Illés and Pisinger. [Blokhuis, Brouwer and Wilbrink](https://doi.org/10.1515/advg.2003.2003.s1.245) · [Illés and Pisinger](https://doi.org/10.1023/A:1026517829321)
+
+Ten nested coordinate witnesses obtained from the classical 21-point set attain cap five at every size from 21 through 30. A Lean computation checks the distinct points, all 183 line loads, and the full line-load spectrum of each prefix without axioms. At sizes 25 through 30 this gives an upper bound of five. [Coordinate certificates](NestedCapFive.lean)
+
+At the other end of the possible size range, a 34-point cap-four blocker in this field plane would have exactly six or nine two-secants. In an abstract plane the incidence constraints also permit three. The field-plane exclusion of three checked all 792 possibilities for the lines through a distinguished point. [Proof, integer certificates and coordinate search](size34/README.md)
+
 ## Witnesses for cap five
 
 The same classical 21-point set attains cap five for all three types of order-three subgroup. Blokhuis, Brouwer and Wilbrink constructed it in 2003 and proved uniqueness up to projective equivalence among minimum-size non-Rédei blocking sets in this plane. Its spectrum at loads one through five is $(126,36,0,9,12)$. The coordinate certificate checks the three symmetries, their orders, their fixed-point counts, all lines and all private tangents. The new exclusion supplies the lower bound on cap under prescribed symmetry. The example and the minimum cardinality are prior work. [Blokhuis, Brouwer and Wilbrink, §5.3](https://doi.org/10.1515/advg.2003.2003.s1.245) · [Axiom-free certificate](Sporadic21.lean)
@@ -69,6 +81,12 @@ sh involution/verify.sh
 sh singer-minimum/verify.sh
 python3 verify_affine_completion.py
 python3 verify_overlap.py
+python3 size23/verify.py
+python3 size23/all_charts.py
+sh size24/verify.sh
+python3 size24/independent.py
+python3 size34/spectrum.py
+python3 size34/verify.py
 ```
 
 The affine completion test compares the criterion with direct projective incidence for all 2,105,472 point sets across PG(2,2), PG(2,3) and PG(2,4). The overlap computation requires a C++20 compiler.

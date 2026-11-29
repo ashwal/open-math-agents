@@ -1,0 +1,15 @@
+vertical column sizes (0, 0, 0, 0, 3, 1, 3, 3, 0, 3, 3, 3, 3) normalized assignments 20
+ranks [(4, 4), (4, 3), (6, 1)]
+surviving arrays by level {0: 1, 1: 15, 2: 4394, 3: 181} minimum empty lines 0 blocking arrays by maximum load [(8, 7)]
+final array sha256 15cefd213d694580aea64c5c3ca52036c428f224c8e24737cb53b082fbdca945
+vertical column sizes (0, 0, 0, 0, 3, 2, 3, 3, 0, 3, 3, 2, 3) normalized assignments 10
+ranks [(4, 4), (4, 4), (6, 0)]
+surviving arrays by level {0: 1, 1: 15, 2: 91260, 3: 258} minimum empty lines 16 blocking arrays by maximum load []
+final array sha256 3b26250ef2660376a84714a1f8013ab1e50e9ff7cc1c4ff1f8020b58bb674027
+vertical column sizes (0, 0, 0, 0, 3, 3, 3, 0, 3, 1, 3, 3, 3) normalized assignments 60
+ranks [(4, 4), (5, 2), (6, 1)]
+surviving arrays by level {0: 1, 1: 15, 2: 2535, 3: 27} minimum empty lines 16 blocking arrays by maximum load []
+final array sha256 78ee2c0f6a6eba34383c151839ca4172fe7293d6d73683cd698b2c23e1ae15a1
+positive control, affine coordinates with (0:1:0) added [(4, 0), (4, 1), (4, 12), (5, 0), (6, 0), (6, 1), (6, 12), (7, 0), (7, 2), (7, 11), (9, 0), (9, 4), (9, 9), (10, 0), (10, 5), (10, 8), (11, 0), (11, 3), (11, 10), (12, 0), (12, 6), (12, 7)]
+One projective class, 23 private tangents witnessed, stabilizer order 12.
+No size-23 cap-four blocker in PG(2,13).

@@ -10,7 +10,8 @@ import tempfile
 
 
 PIN = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
-MODULES = ["Blocking1159", "BlockingFourOrder13", "BlockingFourDefectGrowth", "CapFive", "Sporadic21"]
+MODULES = ["Blocking1159", "BlockingFourOrder13", "BlockingFourDefectGrowth",
+           "BlockingFourBoundary34", "SideWeight34", "CapFive", "Sporadic21", "NestedCapFive"]
 AUDIT = {
     "OMA.BlockingCharts": [
         "root_tangent_equivalence", "chosen_chart_iff", "completion_count",
@@ -20,11 +21,12 @@ AUDIT = {
     "BlockingFour": [
         "defect_identity", "tangent_exists", "defect_gap", "sharpened_band", "order13_band",
         "order13_refined", "order13_final", "strict_gap", "residue_defect_bound",
-        "positive_defect_growth",
+        "positive_defect_growth", "reconstruct34", "residue_iff34",
+        "side_pencils34", "exceptional34", "sideWeight34_sum",
     ],
     "PG13Certificates": ["coordinate_count", "correct_inverses", "singer_certificate",
                          "split_certificate", "homology_certificate"],
-    "PG13Certificates.Sporadic": ["blocking", "homology", "split", "singer"],
+    "PG13Certificates.Sporadic": ["blocking", "homology", "split", "singer", "nested_bounds"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -53,7 +55,8 @@ def main():
             shutil.copyfile(sources / f"{name}.lean", build / f"{name}.lean")
             subprocess.run([lean, "-o", f"{name}.olean", f"{name}.lean"], cwd=build, env=env, check=True)
         audit = build / "Audit.lean"
-        audit.write_text("import Blocking1159\nimport BlockingFourDefectGrowth\nimport Sporadic21\n"
+        audit.write_text("import Blocking1159\nimport BlockingFourDefectGrowth\n"
+                         "import BlockingFourBoundary34\nimport SideWeight34\nimport NestedCapFive\n"
                          + "".join(f"#print axioms {name}\n" for name in names))
         log = subprocess.check_output([lean, audit.name], cwd=build, env=env, text=True)
         print(log, end="")

@@ -1,0 +1,36 @@
+tangents 6 vertical multiplicities (0, 0, 0, 0, 3, 2, 3, 3, 0, 3, 3, 3, 3) normalized charts 20
+compatible first assignments 15 second 2570490 third 3366 blocking arrays by cap [(8, 18)] least holes 0
+array sha256 0a7f0d53303102a973620d30679eaa26424d96c78ab2958c531fbf0c27757ea9
+tangents 6 vertical multiplicities (0, 0, 0, 0, 3, 3, 3, 0, 3, 2, 3, 3, 3) normalized charts 60
+compatible first assignments 184 second 2425488 third 888 blocking arrays by cap [(8, 1)] least holes 0
+array sha256 0d8e966674858f70d19964d601d40174973e91ed4f5b9e6b76fbd5289681892a
+tangents 5 vertical multiplicities (0, 0, 0, 0, 1, 2, 3, 3, 3, 2, 3, 3, 3) normalized charts 60
+compatible first assignments 2381 second 14486004 third 1003 blocking arrays by cap [(8, 1), (9, 1)] least holes 0
+array sha256 08174c01f753ec6d7536bc23a99b0030e71785364f5e37a79bb323dffbdfb96b
+tangents 5 vertical multiplicities (0, 0, 0, 0, 3, 1, 3, 3, 1, 3, 3, 3, 3) normalized charts 60
+compatible first assignments 2381 second 5231057 third 1927 blocking arrays by cap [(8, 18), (9, 7)] least holes 0
+array sha256 0b9f1d23c3a6419b87c4cb986d63e95bdb4fa019b4b070495fb4659d3e612c87
+tangents 5 vertical multiplicities (0, 0, 0, 0, 3, 1, 3, 3, 2, 3, 3, 2, 3) normalized charts 60
+compatible first assignments 2381 second 14486004 third 1444 blocking arrays by cap [] least holes 12
+array sha256 9ec0db719798a9668249117d715a08e9b5cc32d95618a3028c01b90141c92483
+tangents 5 vertical multiplicities (0, 0, 0, 0, 3, 1, 3, 3, 3, 3, 3, 1, 3) normalized charts 30
+compatible first assignments 2381 second 5231057 third 1258 blocking arrays by cap [] least holes 10
+array sha256 c5a0af8afe51233cb2ddc800cde619881eb969175b21a6ddc8a627220d50f4d4
+tangents 5 vertical multiplicities (0, 0, 0, 0, 3, 2, 3, 3, 1, 3, 3, 2, 3) normalized charts 30
+compatible first assignments 2381 second 14486004 third 2415 blocking arrays by cap [] least holes 13
+array sha256 a41659c1857af3d8376b21230d10940264d24202451f76996ab15119c7d3272b
+tangents 5 vertical multiplicities (0, 0, 0, 0, 3, 3, 3, 1, 3, 1, 3, 3, 3) normalized charts 30
+compatible first assignments 2381 second 5231057 third 849 blocking arrays by cap [] least holes 6
+array sha256 2b2bfe02a0e4a76ab9f04d44dd2f5f0b2cde21d0ba4f33ab4513ead9e18de7b0
+tangents 5 vertical multiplicities (0, 0, 0, 1, 3, 3, 3, 1, 3, 0, 3, 3, 3) normalized charts 30
+compatible first assignments 2381 second 5231057 third 849 blocking arrays by cap [] least holes 14
+array sha256 1fbc797615f7116cd22951f5d099e4aba9710c0b16ad816b05aceb36dcff9843
+tangents 5 vertical multiplicities (0, 0, 1, 0, 3, 3, 3, 1, 3, 0, 3, 3, 3) normalized charts 30
+compatible first assignments 2381 second 5231057 third 884 blocking arrays by cap [] least holes 12
+array sha256 2e565f98103011b943b8eb47b5429599fd48211fad61d741f70d210248bbde4a
+46 size-24 arrays in 17 projective classes: 43 one-point extensions in 14 classes and three inclusion-minimal representatives in three classes.
+Point IDs: (1,a,b) = 13*a+b; (0,1,b) = 169+b; (0,0,1) = 182.
+minimal cap 8 stabilizer 1 point IDs 2 3 4 10 19 25 31 51 54 58 68 70 86 99 102 108 119 121 123 128 142 148 167 169
+minimal cap 8 stabilizer 2 point IDs 11 21 31 42 43 58 64 71 73 76 77 88 95 99 103 115 120 121 122 127 135 153 162 169
+minimal cap 9 stabilizer 1 point IDs 10 12 18 30 44 47 55 58 63 76 82 83 84 89 93 106 121 133 136 138 142 155 158 169
+No size-24 cap-four blocker in PG(2,13).
