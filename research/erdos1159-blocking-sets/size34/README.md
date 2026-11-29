@@ -1,6 +1,6 @@
 # Two-secant counts at size 34
 
-**In $\mathrm{PG}(2,13)$, a set of 34 points meeting every line in one to four points must have exactly six or nine two-secants.** A two-secant is a line with exactly two selected points. In an arbitrary projective plane of order 13, the possibilities established by the abstract incidence constraints are three, six, or nine. The exclusion of three uses coordinates over the field of 13 elements. Existence still requires a set realizing one of the surviving possibilities.
+**Every 34-point blocking set in $\mathrm{PG}(2,13)$ has a line containing at least five of its points.** A cap-five example attains this bound. In an arbitrary plane of order 13, integral incidence certificates require any putative cap-four blocker to have three, six or nine two-secants. A two-secant contains exactly two selected points. All three possibilities are excluded in the field plane. [Cap-five example](../IPExtension.lean) · [Six-line exclusion](six/README.md) · [Nine-line exclusion](nine/README.md)
 
 ## Recovering the set from its two- and three-secants
 
@@ -33,6 +33,10 @@ Take the three sides as coordinate axes. A diagonal coordinate change sends the 
 The coordinate permutations fixing $(1:1:1)$ reduce the 462 six-line choices and 330 seven-line choices to 83 and 62 classes. A separate run without this symmetry reduction checked all 792 choices. The code constructs the 183 homogeneous points and the incidences of each of the 144 candidate lines directly. The reduced run visited 72,012,786 nodes. The full run visited 389,213,263 nodes. Neither found a completion. [Coordinate verifier](referee.cpp) · [Per-run counts and digests](verify.py)
 
 For six or nine two-secants there is a further necessary condition in every order-13 plane. At a point on a two-secant the nonnegative integral weight $(b+2a+1_S-4)/3$ sums on each two-secant to $(|B|-3)/3$. Thus the total weight on each such line is one or two, respectively. [Lean proof](../SideWeight34.lean)
+
+The six-line case has also been exhausted using this condition. Its 63 projective line arrangements give 1,107 placements after accounting for their symmetries. Each placement was excluded by native enumeration and independently by a checked LRAT proof. [Six-line proof and verification](six/README.md)
+
+For nine two-secants the putative spectrum is $(74,9,16,84)$. Choosing the nine lines first leaves a search for sixteen three-secants. The 405,923 projective classes with at most three concurrent lines, plus the cases with higher concurrence, give no completion. [Complete nine-line proof](nine/README.md)
 
 ## Reproduction
 

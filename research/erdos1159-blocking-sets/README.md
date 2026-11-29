@@ -4,17 +4,21 @@ A blocking set meets every line of a finite projective plane. Erdős asked wheth
 
 **In the projective plane over the field of 13 elements, a blocking set with cap four can have only the identity as a projective symmetry.** The minimum cap among blocking sets with a nonidentity projective symmetry is exactly five. Five is attained separately in each of the three conjugacy classes of order-three subgroups. The unrestricted minimum in this plane remains four or five. [Erdős problem 1159](https://www.erdosproblems.com/1159)
 
-**At every prescribed cardinality $k=21,22,23,24$, the minimum cap among all blocking sets of that size in $\mathrm{PG}(2,13)$ is exactly five.** A cap-four blocker in this plane would have **25 to 34 points** and trivial projective stabilizer. The lower bounds at 23 and 24 use exhaustive finite-field computations. The bounds in an abstract plane of order 13 remain 23 to 34. [23-point exclusion](size23/README.md) · [24-point exclusion](size24/README.md) · [Abstract-plane size theorem](BlockingFourOrder13.lean#L590)
+**The minimum cap in this plane is exactly five at every prescribed size from 21 through 25 and from 34 through 46.** Any blocking set with cap four must have **26 to 33 points** and trivial projective stabilizer. In an arbitrary plane of order 13 the incidence bounds are 23 to 34. [Size 23](size23/README.md) · [Size 24](size24/README.md) · [Size 25](size25/README.md) · [Size 34](size34/README.md) · [Abstract-plane bounds](BlockingFourOrder13.lean#L590) · [Large witnesses](LocalCapFive.lean)
 
-## The minimum cap at sizes 21 through 24
+## The minimum cap at prescribed sizes
 
 At size 21 the exact result already follows from Blokhuis’s prime-plane bound and the classification of Blokhuis, Brouwer and Wilbrink. A set containing a whole line has cap 14, a minimum Rédei blocker has an eight-secant, and the unique minimum non-Rédei blocker has cap five. At size 22 the cap-four exclusion follows from the abstract-plane incidence theorem. At size 23, a putative cap-four blocker has a selected point on at least six tangents. At size 24 it has one on at least five tangents. At these points the remaining selected points occupy only eight or nine lines. In coordinates with a tangent at infinity, the polynomial for the remaining affine points must vanish on the full field grid. Its highest homogeneous components reduce the size-23 search to three projective pencils and the size-24 search to ten. Direct line counts then exclude every candidate. [23-point computation](size23/README.md) · [24-point computation](size24/README.md)
 
 The known 21-point example has twelve five-secants. A five-secant contains nine exterior points, so their union forbids at most $9\cdot12$ of the 162 exterior points. Adding an exterior point off that union preserves cap five. If the set has size 21 or 22, at most two lines through such a point currently have four selected points. Indeed, the 14 lines through it each start with at least one, and each four-secant accounts for three further points. Thus the numbers of five-secants at sizes 21, 22, and 23 are at most 12, 14, and 16 along this construction. These forbid at most 108, 126, and 144 exterior points out of 162, 161, and 160 respectively. This extends the old example to every size through 24. An independent 24-point example was published by Illés and Pisinger. [Blokhuis, Brouwer and Wilbrink](https://doi.org/10.1515/advg.2003.2003.s1.245) · [Illés and Pisinger](https://doi.org/10.1023/A:1026517829321)
 
-Ten nested coordinate witnesses obtained from the classical 21-point set attain cap five at every size from 21 through 30. A Lean computation checks the distinct points, all 183 line loads, and the full line-load spectrum of each prefix without axioms. At sizes 25 through 30 this gives an upper bound of five. [Coordinate certificates](NestedCapFive.lean)
+At size 25, counting incidences gives at least three selected points on five or more tangents each. Choose two and send their joining line to infinity. A coefficient identity on the finite-field grid leaves 9, 20, or 91 possible distributions of points among parallel lines, according to the number of marked points at infinity. Two independent axis normalizations reduce the full plane search to 4,441 pairs of such distributions. Exhausting them rules out cap four. Lean proves the general grid identity. The coordinate enumeration has standalone native verifiers. [Proof and reproduction](size25/README.md) · [Grid identity and homogeneous version](coefficient-tests.md)
 
-At the other end of the possible size range, a 34-point cap-four blocker in this field plane would have exactly six or nine two-secants. In an abstract plane the incidence constraints also permit three. The field-plane exclusion of three checked all 792 possibilities for the lines through a distinguished point. [Proof, integer certificates and coordinate search](size34/README.md)
+Explicit nested coordinate examples attain cap five at **every size from 21 through 46**. They extend the classical 21-point Blokhuis–Brouwer–Wilbrink set through 30, the 24-point Illés–Pisinger set through 42, and a third example through sizes 35–46. The 46-point endpoint has a full projective stabilizer of order three and every exterior point lies on a five-secant. It is a complete arc. Its 183 lines have counts 34, 24, 13, 37 and 75 at loads one through five. An earlier published 49-point arc misses five lines. All three Lean certificates verify every one of the 183 lines and each prefix spectrum without axioms. The abstract size bound of 34 for cap four makes five optimal at sizes 35–46. The field-plane exclusion at 34 extends that exact range to 34–46. [21–30](NestedCapFive.lean) · [24–42](IPExtension.lean) · [35–46](LocalCapFive.lean) · [Full stabilizer and completeness](verify_46.py) · [Published arc coordinates](https://epub.uni-bayreuth.de/3394/1/arcs_in_PG_2_13.pdf)
+
+At size 34 the abstract incidence constraints permit three, six or nine two-secants. All three cases are impossible in the field plane. The three-line exclusion checked all 792 normalized pencils. The six-line exclusion checked all 1,107 arrangements, each with an independent LRAT proof. In the final nine-line case, the census with at most three concurrent lines covers 405,923 projective classes. Of those, 199,378 required a finite search. Additional coordinate searches handled four and five concurrent lines. The result gives a sharp minimum cap of five at size 34. [Three-line case](size34/README.md) · [Six-line case](size34/six/README.md) · [Nine-line case](size34/nine/README.md)
+
+The same incidence method yields an exact criterion for any cap $m+1$ in a finite plane whose order is coprime to $m$. Line residues, their quadratic moment and each point's pencil sum characterize the permitted line loads. For $m\ge2$ they reconstruct the candidate set at fixed cardinality. [Proof and prior work](residue-reconstruction.md) · [Lean theorem](CapReconstruction.lean)
 
 ## Witnesses for cap five
 
@@ -77,6 +81,7 @@ Use Python 3.10 or newer. Put the Lean and Lake executables from the pinned form
 ```sh
 python3 verify_lean.py /path/to/formal-conjectures
 python3 verify_order13.py
+python3 verify_46.py
 sh involution/verify.sh
 sh singer-minimum/verify.sh
 python3 verify_affine_completion.py
@@ -85,8 +90,12 @@ python3 size23/verify.py
 python3 size23/all_charts.py
 sh size24/verify.sh
 python3 size24/independent.py
+sh size25/verify.sh
+python3 size25/independent.py
 python3 size34/spectrum.py
 python3 size34/verify.py
+python3 size34/six/verify.py
+python3 size34/nine/verify.py
 ```
 
 The affine completion test compares the criterion with direct projective incidence for all 2,105,472 point sets across PG(2,2), PG(2,3) and PG(2,4). The overlap computation requires a C++20 compiler.

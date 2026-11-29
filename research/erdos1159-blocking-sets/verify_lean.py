@@ -11,7 +11,8 @@ import tempfile
 
 PIN = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MODULES = ["Blocking1159", "BlockingFourOrder13", "BlockingFourDefectGrowth",
-           "BlockingFourBoundary34", "SideWeight34", "CapFive", "Sporadic21", "NestedCapFive"]
+           "BlockingFourBoundary34", "SideWeight34", "BudgetNine34", "MomentCharge34", "CapReconstruction", "FanoCoordinates", "FanoSharp", "GridCertificate", "ProjectiveGrid",
+           "CapFive", "Sporadic21", "NestedCapFive", "IPExtension", "LocalCapFive"]
 AUDIT = {
     "OMA.BlockingCharts": [
         "root_tangent_equivalence", "chosen_chart_iff", "completion_count",
@@ -22,11 +23,20 @@ AUDIT = {
         "defect_identity", "tangent_exists", "defect_gap", "sharpened_band", "order13_band",
         "order13_refined", "order13_final", "strict_gap", "residue_defect_bound",
         "positive_defect_growth", "reconstruct34", "residue_iff34",
-        "side_pencils34", "exceptional34", "sideWeight34_sum",
+        "side_pencils34", "exceptional34", "sideWeight34_sum", "sizes_of_residueMoment",
+        "residueMoment_of_sizes", "cap_residue_iff", "recovered_eq",
+        "fixed_size_residue_iff", "no_cap_two", "nine_budget34", "nine_concurrences34",
+        "moment_charge34", "binomial_charge34",
     ],
     "PG13Certificates": ["coordinate_count", "correct_inverses", "singer_certificate",
                          "split_certificate", "homology_certificate"],
     "PG13Certificates.Sporadic": ["blocking", "homology", "split", "singer", "nested_bounds"],
+    "PG13Certificates.IPExtension": ["nested_bounds"],
+    "FanoCoordinates": ["raw"],
+    "BlockingFour.Fano": ["noncoprime_counterexample"],
+    "OMA.PencilGrid": ["affine_grid_coefficient", "marginal_certificate"],
+    "PG13Certificates.LocalCapFive": ["nested_bounds", "split_endpoint"],
+    "OMA.ProjectiveGrid": ["projective_certificate"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -55,8 +65,7 @@ def main():
             shutil.copyfile(sources / f"{name}.lean", build / f"{name}.lean")
             subprocess.run([lean, "-o", f"{name}.olean", f"{name}.lean"], cwd=build, env=env, check=True)
         audit = build / "Audit.lean"
-        audit.write_text("import Blocking1159\nimport BlockingFourDefectGrowth\n"
-                         "import BlockingFourBoundary34\nimport SideWeight34\nimport NestedCapFive\n"
+        audit.write_text("".join(f"import {name}\n" for name in MODULES)
                          + "".join(f"#print axioms {name}\n" for name in names))
         log = subprocess.check_output([lean, audit.name], cwd=build, env=env, text=True)
         print(log, end="")
@@ -64,7 +73,8 @@ def main():
         axiom_free = set(re.findall(r"'([^']+)' does not depend on any axioms", log))
         if {name for name, _ in matches} | axiom_free != set(names):
             raise SystemExit("Audit did not report every theorem")
-        if any(name not in axiom_free for name in names if name.startswith("PG13Certificates.")):
+        if any(name not in axiom_free for name in names
+               if name.startswith(("PG13Certificates.", "FanoCoordinates."))):
             raise SystemExit("A coordinate certificate acquired an axiom")
         for name, axioms in matches:
             if set(axioms.split(", ")) - ALLOWED:
