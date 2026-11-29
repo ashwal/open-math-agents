@@ -23,7 +23,8 @@ The reduction splits `OMA.R_Erdos101_erdos_101_R4_H2_R1.H2` into:
   `W2 × (V0 \ line[ℝ, u, v])`.
 - `H2`: Sparsity of canonical-frame three-focus rainbow collinear quadruple
   systems with `((0, 0), (1, 0), (0, 1)) ⊆ V0` and a linear-sized common
-  `V2`-neighborhood strictly off the three coordinate triangle sides.
+  `V2`-neighborhood strictly off the three coordinate triangle sides, with
+  linear quadruple degree at every common neighbor.
 -/
 
 namespace OMA.R_Erdos101_erdos_101_R4_H2_R1_H2_R1
@@ -60,9 +61,9 @@ def H1 : Prop :=
 five-free planar set with `((0, 0), (1, 0), (0, 1)) ⊆ V0` admits a rainbow
 collinear quadruple system with all six pair projections injective and a
 linear-sized common `V2`-neighborhood strictly off the three coordinate triangle
-sides `{x = 0}`, `{y = 0}`, `{x + y = 1}`. -/
+sides `{x = 0}`, `{y = 0}`, `{x + y = 1}`, with linear quadruple degree at each neighbor. -/
 def H2 : Prop :=
-  ∀ c' : ℝ, 0 < c' → ∃ N : ℕ,
+  ∀ c' δ : ℝ, 0 < c' → 0 < δ → ∃ N : ℕ,
     ∀ V V0 V1 V2 V3 : Finset ℝ², N ≤ V.card → NonCollinearFor 5 (V : Set ℝ²) →
       V0 ⊆ V → V1 ⊆ V → V2 ⊆ V → V3 ⊆ V →
       Disjoint V0 V1 → Disjoint V0 V2 → Disjoint V0 V3 →
@@ -79,6 +80,7 @@ def H2 : Prop :=
           (q.2.1 = r.2.1 ∧ q.2.2.2 = r.2.2.2) ∨ (q.2.2.1 = r.2.2.1 ∧ q.2.2.2 = r.2.2.2) →
           q = r) →
         ∀ W2' : Finset ℝ², W2' ⊆ V2 →
+          (∀ w ∈ W2', δ * (V.card : ℝ) ≤ (Q.filter (fun q => q.2.2.1 = w)).card) →
           (∀ w ∈ W2', w 0 ≠ 0 ∧ w 1 ≠ 0 ∧ w 0 + w 1 ≠ 1 ∧
             (∃ q ∈ Q, q.1 = (0 : ℝ²) ∧ q.2.2.1 = w) ∧
             (∃ q ∈ Q, q.1 = (EuclideanSpace.single 0 (1 : ℝ) : ℝ²) ∧ q.2.2.1 = w) ∧
@@ -221,7 +223,7 @@ lemma standard_triangle_sides_off {w : ℝ²}
 theorem main : H1 → H2 → OMA.R_Erdos101_erdos_101_R4_H2_R1.H2 := by
   intro h1 h2 c hc
   obtain ⟨c', hc', N1, htri⟩ := h1 c hc
-  obtain ⟨N2, hsparse⟩ := h2 c' hc'
+  obtain ⟨N2, hsparse⟩ := h2 c' c hc' hc
   refine ⟨max N1 N2, ?_⟩
   intro V V0 V1 V2 V3 hN hVnc hV0 hV1 hV2 hV3 d01 d02 d03 d12 d13 d23 Q hQprop hQinj
     u hu v hv huv W2 hW2V2 hW2prop
@@ -307,6 +309,16 @@ theorem main : H1 → H2 → OMA.R_Erdos101_erdos_101_R4_H2_R1.H2 := by
       ⟨mapQ qu, Finset.mem_image_of_mem mapQ hqu, by simp [mapQ, hqu1, heu], by simp [mapQ, hqu2]⟩,
       ⟨mapQ qv, Finset.mem_image_of_mem mapQ hqv, by simp [mapQ, hqv1, hev], by simp [mapQ, hqv2]⟩,
       ⟨mapQ qz, Finset.mem_image_of_mem mapQ hqz, by simp [mapQ, hqz1, hez], by simp [mapQ, hqz2]⟩⟩
+  have hW2''deg : ∀ w' ∈ W2'', c * (V'.card : ℝ) ≤
+      (Q'.filter (fun q => q.2.2.1 = w')).card := by
+    intro w' hw'
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hw'
+    have hmapQ : Function.Injective mapQ := by
+      rintro ⟨a, b, t, d⟩ ⟨a', b', t', d'⟩ he
+      simpa [mapQ, e.injective.eq_iff] using he
+    simpa [Q', Finset.filter_image, mapQ, e.injective.eq_iff,
+      Finset.card_image_of_injective _ hmapQ, hV'card] using
+      (hW2prop w (hW2'sub hw)).2.2
   have hlt := hsparse V' V0' V1' V2' V3' (hV'card.symm ▸ (le_max_right N1 N2).trans hN) hV'nc
     (Finset.image_subset_image hV0) (Finset.image_subset_image hV1)
     (Finset.image_subset_image hV2) (Finset.image_subset_image hV3)
@@ -314,7 +326,7 @@ theorem main : H1 → H2 → OMA.R_Erdos101_erdos_101_R4_H2_R1.H2 := by
     (heu ▸ Finset.mem_image_of_mem e hu)
     (hev ▸ Finset.mem_image_of_mem e hv)
     (hez ▸ Finset.mem_image_of_mem e hzV0)
-    Q' hQ'prop hQ'inj W2'' (Finset.image_subset_image (hW2'sub.trans hW2V2)) hW2''prop
+    Q' hQ'prop hQ'inj W2'' (Finset.image_subset_image (hW2'sub.trans hW2V2)) hW2''deg hW2''prop
   have hW2''card : W2''.card = W2'.card := Finset.card_image_of_injective W2' e.injective
   rw [hV'card, hW2''card] at hlt
   linarith
