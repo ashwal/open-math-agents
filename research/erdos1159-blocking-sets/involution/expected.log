@@ -1,0 +1,11 @@
+Homogeneous geometry: 183 points and lines; 84 antipodal incidence columns checked.
+Cap-five positive control (33 points), all-line histogram: [(1, 58), (2, 42), (3, 36), (4, 23), (5, 24)]
+axis [0] profile counts center off/on 7 14
+axis [0, 1] profile counts center off/on 76 64
+axis [0, 1, 2] profile counts center off/on 243 234
+axis [0, 1, 2, 3] profile counts center off/on 162 238
+axis [0, 1, 2, 4] profile counts center off/on 447 667
+axis [0, 1, 2, 5] profile counts center off/on 236 351
+all profiles excluded, center off/on: 1171 1568
+tree nodes, center off/on: 95013663 51187680
+result sha256: 95409466e3977595da740e8b5115308802e7f3fcf8c8c88b5ad2a663298d892e
