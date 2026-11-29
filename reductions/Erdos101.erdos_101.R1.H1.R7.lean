@@ -37,7 +37,8 @@ open scoped Classical Finset
 `o ∈ ℝ²` avoiding `S` such that the inverted configuration `S_inv = S.image (ι ∘ (· - o))`
 and `T_inv = T.image (ι ∘ (· - o))` has no 5 points on any origin circle
 `a * (u 0^2 + u 1^2) + b * u 0 + c * u 1 = 0` (`(b, c) ≠ (0, 0)`) and every `u ∈ T_inv` lies
-on `≥ τ |S|` distinct four-point origin circles of `S_inv`. -/
+on `≥ τ |S|` distinct four-point origin circles of `S_inv`. The four incident
+points distinguish the circles counted in each marked pencil. -/
 def H1 : Prop :=
   ∀ τ : ℝ, 0 < τ →
     ∀ S T : Finset ℝ², T ⊆ S → NonCollinearFor 5 (S : Set ℝ²) →
@@ -55,6 +56,9 @@ def H1 : Prop :=
         (∀ a b c : ℝ, (b ≠ 0 ∨ c ≠ 0) →
           (Sinv.filter (fun u => a * (u 0 ^ 2 + u 1 ^ 2) + b * u 0 + c * u 1 = 0)).card ≤ 4) ∧
         (∀ u ∈ Tinv, ∃ C : Finset (ℝ × ℝ × ℝ), τ * (Sinv.card : ℝ) ≤ C.card ∧
+          Set.InjOn (fun abc : ℝ × ℝ × ℝ => Sinv.filter (fun v =>
+            abc.1 * (v 0 ^ 2 + v 1 ^ 2) + abc.2.1 * v 0 + abc.2.2 * v 1 = 0))
+            (C : Set (ℝ × ℝ × ℝ)) ∧
           ∀ abc ∈ C, (abc.2.1 ≠ 0 ∨ abc.2.2 ≠ 0) ∧
             abc.1 * (u 0 ^ 2 + u 1 ^ 2) + abc.2.1 * u 0 + abc.2.2 * u 1 = 0 ∧
             (Sinv.filter (fun v => abc.1 * (v 0 ^ 2 + v 1 ^ 2) + abc.2.1 * v 0 + abc.2.2 * v 1 = 0)).card = 4)
@@ -62,7 +66,8 @@ def H1 : Prop :=
 /-- Bounded-degree algebraic curve capture for dense four-point origin-circle configurations:
 any sufficiently large origin-avoiding set `Sinv` with no 5 points on any origin circle and
 a subset `Tinv ⊆ Sinv` of density `≥ τ` whose points each lie on `≥ τ |Sinv|` four-point
-origin circles places a positive proportion of `Tinv` on a nonzero bounded-degree curve. -/
+origin circles with distinct four-point subsets of `Sinv` places a positive
+proportion of `Tinv` on a nonzero bounded-degree curve. -/
 def H2 : Prop :=
   ∀ τ : ℝ, 0 < τ → ∃ d : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,
     ∀ Sinv Tinv : Finset ℝ², N ≤ Sinv.card → Tinv ⊆ Sinv →
@@ -71,6 +76,9 @@ def H2 : Prop :=
       (∀ a b c0 : ℝ, (b ≠ 0 ∨ c0 ≠ 0) →
         (Sinv.filter (fun u => a * (u 0 ^ 2 + u 1 ^ 2) + b * u 0 + c0 * u 1 = 0)).card ≤ 4) →
       (∀ u ∈ Tinv, ∃ C : Finset (ℝ × ℝ × ℝ), τ * (Sinv.card : ℝ) ≤ C.card ∧
+        Set.InjOn (fun abc : ℝ × ℝ × ℝ => Sinv.filter (fun v =>
+          abc.1 * (v 0 ^ 2 + v 1 ^ 2) + abc.2.1 * v 0 + abc.2.2 * v 1 = 0))
+          (C : Set (ℝ × ℝ × ℝ)) ∧
         ∀ abc ∈ C, (abc.2.1 ≠ 0 ∨ abc.2.2 ≠ 0) ∧
           abc.1 * (u 0 ^ 2 + u 1 ^ 2) + abc.2.1 * u 0 + abc.2.2 * u 1 = 0 ∧
           (Sinv.filter (fun v => abc.1 * (v 0 ^ 2 + v 1 ^ 2) + abc.2.1 * v 0 + abc.2.2 * v 1 = 0)).card = 4) →
