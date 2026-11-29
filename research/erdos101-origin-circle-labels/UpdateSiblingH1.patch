@@ -1,0 +1,35 @@
+--- a/proofs/Erdos101.erdos_101.R1.H1.R7.H1.lean
++++ b/proofs/Erdos101.erdos_101.R1.H1.R7.H1.lean
+@@ -242,9 +242,31 @@
+       rw [e1.2, e2.2, hb, hc]
+       have : (ν L1).2.2 = (ν L2).2.2 := by rw [hb, hc] at ha; linarith
+       rw [this]
+-    refine ⟨A.image g, ?_, ?_⟩
++    refine ⟨A.image g, ?_, ?_, ?_⟩
+     · rw [Finset.card_image_of_injOn hg, hScard]
+       exact hAcard
++    · intro x hx y hy hxy
++      obtain ⟨L, hL, rfl⟩ := Finset.mem_image.mp hx
++      obtain ⟨K, hK, rfl⟩ := Finset.mem_image.mp hy
++      let trace (abc : ℝ × ℝ × ℝ) := Sinv.filter (fun v =>
++        abc.1 * (v 0 ^ 2 + v 1 ^ 2) + abc.2.1 * v 0 + abc.2.2 * v 1 = 0)
++      change trace (g L) = trace (g K) at hxy
++      have mem_trace (J) (hJ : J ∈ A) (q) (hq : q ∈ S) :
++          ιo q ∈ trace (g J) ↔ q ∈ J := by
++        rw [Finset.mem_filter, and_iff_right (Finset.mem_image_of_mem ιo hq),
++          inv_circ h0 h1 (hSo q hq), (hν J (hA J hJ).2).2 q]
++        dsimp [g]
++        ring_nf
++      have span_le (J M) (hJ : J ∈ A) (hM : M ∈ A)
++          (he : trace (g J) = trace (g M)) : J ≤ M := by
++        obtain ⟨s, hs, t, ht, _, heq⟩ := (hA J hJ).2.1
++        have transfer (q) (hq : q ∈ S) (hm : q ∈ J) : q ∈ M :=
++          (mem_trace M hM q hq).mp (he ▸ (mem_trace J hJ q hq).mpr hm)
++        rw [← heq]
++        exact affineSpan_pair_le_of_mem_of_mem
++          (transfer s hs (heq ▸ left_mem_affineSpan_pair ℝ s t))
++          (transfer t ht (heq ▸ right_mem_affineSpan_pair ℝ s t))
++      exact congrArg g (le_antisymm (span_le L K hL hK hxy) (span_le K L hK hL hxy.symm))
+     · intro abc habc
+       obtain ⟨L, hL, rfl⟩ := Finset.mem_image.mp habc
+       have e := hν L (hA L hL).2
